@@ -1,0 +1,24 @@
+[project]
+name = "billing-mcp"
+version = "0.1.0"
+description = "Read-only get_invoice MCP tool, scoped to the authenticated caller"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp==1.26.0",
+  "httpx",
+  "pyjwt[crypto]",
+  "pydantic",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+{
+  "name": "e1-dependencies",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ABCA E1: sequential tasks with depends_on (standalone reference implementation)",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
