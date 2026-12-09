@@ -1,0 +1,16 @@
+[project]
+name = "j2-secure-tool-rewrite"
+version = "0.1.0"
+description = "J2: an insecure get_invoice tool, its secure rewrite, and tests that tell them apart"
+requires-python = ">=3.10"
+dependencies = ["httpx"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

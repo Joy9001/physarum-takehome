@@ -1,0 +1,15 @@
+{
+  "name": "j1-dependency-critique",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "J1: critique of the naive depends_on + every-minute-scan design, checked against E1",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}
