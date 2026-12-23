@@ -1,0 +1,28 @@
+# Root tasks used by ABCA's build/lint checks (`mise run build`, `mise run lint`).
+# Tools come from the environment (Node 24, npm, uv); this config pins none.
+
+[tasks.build]
+description = "Install dependencies, typecheck TypeScript, and run all five test suites"
+run = [
+  "npm --prefix e1_dependencies ci --no-audit --no-fund",
+  "npm --prefix e1_dependencies run typecheck",
+  "npm --prefix e1_dependencies test",
+  "npm --prefix j1_dependency_critique ci --no-audit --no-fund",
+  "npm --prefix j1_dependency_critique run typecheck",
+  "npm --prefix j1_dependency_critique test",
+  "cd e6_mcp_invoice_tool && uv sync --frozen && uv run --no-sync pytest -q",
+  "cd p2_tracing_replay && uv sync --frozen && uv run --no-sync pytest -q",
+  "cd j2_secure_tool_rewrite && uv sync --frozen && uv run --no-sync pytest -q",
+]
+
+[tasks.lint]
+description = "Typecheck TypeScript packages and syntax-check Python packages"
+run = [
+  "npm --prefix e1_dependencies ci --no-audit --no-fund",
+  "npm --prefix e1_dependencies run typecheck",
+  "npm --prefix j1_dependency_critique ci --no-audit --no-fund",
+  "npm --prefix j1_dependency_critique run typecheck",
+  "cd e6_mcp_invoice_tool && uv sync --frozen && uv run --no-sync python -m compileall -q src tests",
+  "cd p2_tracing_replay && uv sync --frozen && uv run --no-sync python -m compileall -q src tests",
+  "cd j2_secure_tool_rewrite && uv sync --frozen && uv run --no-sync python -m compileall -q bad_tool.py secure_tool.py tests",
+]

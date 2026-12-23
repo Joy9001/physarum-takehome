@@ -12,6 +12,9 @@ Take-home answers for [ABCA](https://github.com/aws-samples/sample-autonomous-cl
 
 ```
 physarum-takehome/
+├── README.md
+├── CLAUDE.md                 repository instructions for coding agents
+├── mise.toml                 root build/lint tasks
 ├── update-1.md               write-up: understanding the two platforms
 ├── update-2.md               write-up: plug-in points, API changes, tests, risks
 ├── update-3.md               write-up: judging two AI answers, reflection
@@ -38,41 +41,43 @@ Each package has its own README with the design details and a "Where this plugs 
 
 ## Requirements
 
+- [mise](https://mise.jdx.dev/) (optional; needed for the root `mise run build` and `mise run lint` tasks)
 - Node.js 24 or later (runs TypeScript tests natively), and npm
-- [uv](https://docs.astral.sh/uv/). It installs Python and the dependencies listed in each `uv.lock`.
+- [uv](https://docs.astral.sh/uv/). It installs Python and the dependencies listed in each `uv.lock`; Python 3.10 is pinned per package in `.python-version` and downloaded if needed.
 
 ## Run the tests
 
-E1 (32 tests, plus a strict typecheck):
+From the repository root, run everything with mise:
 
-```powershell
-cd e1_dependencies; npm install; npm run typecheck; npm test
+```bash
+mise run build   # install dependencies, typecheck TypeScript, and run all tests
+mise run lint    # typecheck TypeScript and syntax-check Python
 ```
 
-E6 (73 tests):
+The same commands work in PowerShell. Without mise, run each package directly from the repository root.
 
-```powershell
-cd e6_mcp_invoice_tool; uv sync; uv run pytest -q
+**Linux / macOS (bash)**
+
+```bash
+(cd e1_dependencies && npm install && npm run typecheck && npm test)            # E1: 32 tests
+(cd j1_dependency_critique && npm install && npm run typecheck && npm test)    # J1: 4 tests
+(cd e6_mcp_invoice_tool && uv sync && uv run pytest -q)                        # E6: 73 tests
+(cd p2_tracing_replay && uv sync && uv run pytest -q)                          # P2: 55 tests
+(cd j2_secure_tool_rewrite && uv sync && uv run pytest -q)                     # J2: 36 pass, 21 xfailed
 ```
 
-P2 (55 tests):
+**Windows (PowerShell)**
 
 ```powershell
-cd p2_tracing_replay; uv sync; uv run pytest -q
+Push-Location e1_dependencies; npm install; npm run typecheck; npm test; Pop-Location            # E1: 32 tests
+Push-Location j1_dependency_critique; npm install; npm run typecheck; npm test; Pop-Location    # J1: 4 tests
+Push-Location e6_mcp_invoice_tool; uv sync; uv run pytest -q; Pop-Location                        # E6: 73 tests
+Push-Location p2_tracing_replay; uv sync; uv run pytest -q; Pop-Location                          # P2: 55 tests
+Push-Location j2_secure_tool_rewrite; uv sync; uv run pytest -q; Pop-Location                     # J2: 36 pass, 21 xfailed
 ```
 
-J1 (4 tests, plus a strict typecheck that also covers the E1 code it imports):
+In J2, the bad version is expected to fail every behaviour test (21 strict xfails).
 
-```powershell
-cd j1_dependency_critique; npm install; npm run typecheck; npm test
-```
+Add `-W error` to any pytest command to fail on any warning; all three suites pass that way. In J2, add `--runxfail` to see the 21 bad-version failures themselves.
 
-J2 (36 pass, 21 xfailed: the bad version is expected to fail every behaviour test):
-
-```powershell
-cd j2_secure_tool_rewrite; uv sync; uv run pytest -q
-```
-
-Run each command from this folder. Add `-W error` to any pytest command to fail on any warning; all three suites pass that way. In J2, add `--runxfail` to see the 21 bad-version failures themselves.
-
-If pytest fails on Windows with `PermissionError: [WinError 5]` on `...\pytest-of-<user>\pytest-current`, a stale link is left over in your temp folder. Delete it with `cmd /c rmdir "%LOCALAPPDATA%\Temp\pytest-of-<user>\pytest-current"`, or give pytest its own folder with `uv run pytest -q --basetemp .pytest-tmp`.
+On Windows only, if pytest fails with `PermissionError: [WinError 5]` on `...\pytest-of-<user>\pytest-current`, a stale link is left over in your temp folder. Delete it with `cmd /c rmdir "%LOCALAPPDATA%\Temp\pytest-of-<user>\pytest-current"`, or give pytest its own folder with `uv run pytest -q --basetemp .pytest-tmp`.
